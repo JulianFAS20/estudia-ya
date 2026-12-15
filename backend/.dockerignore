@@ -1,0 +1,7 @@
+target/
+data/
+.env
+.env.*
+.claude/
+CLAUDE.md
+*.log

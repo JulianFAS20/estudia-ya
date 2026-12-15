@@ -1,0 +1,23 @@
+name: estudia-ya
+
+services:
+  backend:
+    build: ./backend
+    environment:
+      # Se lee del archivo .env local (no versionado). Sin clave, la app funciona con bancos JSON.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ESTUDIAYA_AI_MODEL: ${ESTUDIAYA_AI_MODEL:-claude-opus-5-5}
+    volumes:
+      - estudiaya-data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "${APP_PORT:-4200}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  estudiaya-data:

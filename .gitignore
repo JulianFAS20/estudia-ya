@@ -1,0 +1,23 @@
+# ---- Datos sensibles y configuración local: NUNCA versionar ----
+# Configuración de Claude Code (en cualquier carpeta del repo)
+.claude/
+**/.claude/
+CLAUDE.md
+**/CLAUDE.md
+CLAUDE.local.md
+**/CLAUDE.local.md
+
+# Variables de entorno y secretos (API keys)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# ---- Build y datos locales ----
+backend/target/
+backend/data/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+*.log

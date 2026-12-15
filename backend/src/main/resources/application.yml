@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: estudia-ya-api
+  datasource:
+    # Base de datos en archivo: el progreso se conserva entre reinicios.
+    url: jdbc:h2:file:./data/estudiaya;AUTO_SERVER=TRUE
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 120MB
+
+estudiaya:
+  cors-origins: http://localhost:[*], http://127.0.0.1:[*]
+  reinforcement-rounds: 3
+  seed-enabled: true
+  ai:
+    # Si no hay API key, la app funciona igual importando bancos de preguntas en JSON.
+    api-key: ${ANTHROPIC_API_KEY:}
+    model: claude-opus-5-5
+    max-tokens: 32000

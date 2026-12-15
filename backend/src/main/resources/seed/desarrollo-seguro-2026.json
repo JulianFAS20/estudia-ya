@@ -1,0 +1,966 @@
+{
+  "name": "Desarrollo Seguro 2026",
+  "description": "Temario de Desarrollo Seguro 2026 y banco de posibles preguntas de la evaluación.",
+  "questions": [
+    {
+      "topic": "Ingeniería social",
+      "statement": "¿Qué busca un ataque de \"Whaling\"?",
+      "options": [
+        "Comprometer a objetivos de alto perfil o ejecutivos (C-Level) mediante ingeniería social muy sofisticada.",
+        "Atacar servidores con grandes bases de datos.",
+        "Enviar spam a listas de correo grandes.",
+        "Pescar ballenas ilegalmente."
+      ],
+      "correctIndex": 0,
+      "justification": "El Whaling es phishing dirigido a la \"ballena\": ejecutivos con acceso privilegiado (CEO, CFO). Usa ingeniería social avanzada y muy personalizada para lograr transferencias fraudulentas, robo de datos confidenciales o instalación de malware. No se trata de volumen (eso es spam) ni de atacar servidores directamente: el objetivo es la persona de alto perfil."
+    },
+    {
+      "topic": "Gestión de secretos",
+      "statement": "Una aplicación utiliza una clave de cifrado hardcodeada (fija en el código) para cifrar datos sensibles: CONSTANTE CLAVE_CIFRADO = \"MySuperSecretKey\". ¿Cuál es el principal problema de seguridad?",
+      "options": [
+        "El algoritmo es lento.",
+        "La clave es muy larga.",
+        "Uso de clave hardcodeada (Hardcoded Key): vulnerabilidad crítica si se decompila la aplicación.",
+        "No hay problema."
+      ],
+      "correctIndex": 2,
+      "justification": "Una clave escrita en el código viaja dentro del binario y del repositorio: cualquiera que decompile la app o lea el código la obtiene y puede descifrar todos los datos. Además no se puede rotar sin recompilar. Las claves deben vivir en una bóveda de secretos o HSM y cargarse en tiempo de ejecución. El problema no es la velocidad ni la longitud, sino la exposición de la clave."
+    },
+    {
+      "topic": "Operaciones de seguridad",
+      "statement": "¿Cuál es el propósito de realizar \"Threat Hunting\" (caza de amenazas) proactivamente en una organización?",
+      "options": [
+        "Buscar activamente indicadores de compromiso (IoCs) o actividades maliciosas dentro de la red y los sistemas que no han sido detectados por las herramientas de seguridad automatizadas existentes.",
+        "Reemplazar la necesidad de tener un SIEM (Security Information and Event Management).",
+        "Desarrollar parches de seguridad para vulnerabilidades zero-day.",
+        "Realizar pruebas de penetración contra la propia organización."
+      ],
+      "correctIndex": 0,
+      "justification": "Threat Hunting parte de la hipótesis de que un atacante ya pudo entrar sin ser detectado, y busca proactivamente IoCs y comportamientos anómalos que las herramientas automáticas pasaron por alto. Complementa al SIEM (de hecho lo usa como fuente), no lo reemplaza; no desarrolla parches, y tampoco es un pentest, que simula ataques en lugar de buscar compromisos reales."
+    },
+    {
+      "topic": "Validación de entradas",
+      "statement": "¿Por qué depender únicamente de la validación de entradas en el lado del cliente (frontend) es insuficiente?",
+      "options": [
+        "Porque los navegadores antiguos no la soportan.",
+        "Porque puede ser eludida (bypassed) fácilmente interceptando la petición: la seguridad real debe estar en el backend.",
+        "Porque consume muchos datos móviles.",
+        "Porque es lenta."
+      ],
+      "correctIndex": 1,
+      "justification": "Todo lo que se ejecuta en el cliente está bajo control del usuario: con un proxy como Burp/ZAP, curl o las herramientas del navegador se puede modificar la petición después de la validación. Viola el principio de \"nunca confiar en la entrada del usuario\" (y de mediación completa). La validación en frontend solo mejora la experiencia; la validación obligatoria debe hacerse en el servidor."
+    },
+    {
+      "topic": "Manejo de errores",
+      "statement": "¿Qué buena práctica se debe seguir al manejar errores en una aplicación segura?",
+      "options": [
+        "Ignorar los errores menores.",
+        "Almacenar los errores en la base de datos del cliente.",
+        "Mostrar el error completo al usuario.",
+        "Registrar los errores detallados en logs seguros."
+      ],
+      "correctIndex": 3,
+      "justification": "El detalle técnico (stack trace, consultas SQL, rutas) debe ir a logs protegidos para diagnóstico y auditoría, mientras al usuario se le muestra un mensaje genérico. Mostrar el error completo filtra información útil para un atacante; ignorar errores oculta incidentes; y guardarlos en el cliente los deja expuestos y manipulables."
+    },
+    {
+      "topic": "Ingeniería social",
+      "statement": "¿Qué técnica de ingeniería social implica el uso de llamadas telefónicas para engañar a la víctima y obtener información confidencial?",
+      "options": [
+        "Phishing.",
+        "Vishing (Voice Phishing).",
+        "Smishing.",
+        "Dumpster Diving."
+      ],
+      "correctIndex": 1,
+      "justification": "Vishing = Voice + Phishing: el engaño se hace por voz (llamadas, a veces con suplantación de número o voces sintéticas). Phishing es por correo, Smishing por SMS, y Dumpster Diving consiste en buscar información en la basura."
+    },
+    {
+      "topic": "Requisitos de seguridad",
+      "statement": "¿Cuál es el objetivo principal de una \"Matriz de Trazabilidad de Requisitos de Seguridad\"?",
+      "options": [
+        "Identificar a los desarrolladores que escribieron el código.",
+        "Rastrear la ubicación física de los servidores.",
+        "Asegurar que cada requisito de seguridad esté vinculado a casos de uso, código y pruebas que lo verifiquen.",
+        "Medir el tiempo de respuesta de la base de datos."
+      ],
+      "correctIndex": 2,
+      "justification": "La matriz de trazabilidad conecta cada requisito de seguridad con dónde se diseña, dónde se implementa y qué prueba demuestra que se cumple. Así ningún requisito queda olvidado y se puede evidenciar su cumplimiento en auditorías. No tiene que ver con autoría del código, infraestructura física ni rendimiento."
+    },
+    {
+      "topic": "S-SDLC",
+      "statement": "¿Cuál es el objetivo principal del ciclo de vida del desarrollo seguro (S-SDLC)?",
+      "options": [
+        "Reducir los costos de infraestructura.",
+        "Aumentar la velocidad de desarrollo.",
+        "Cumplir únicamente con auditorías.",
+        "Integrar la seguridad en todas las fases del ciclo de vida del software."
+      ],
+      "correctIndex": 3,
+      "justification": "El S-SDLC incorpora actividades de seguridad desde requisitos y diseño hasta implementación, pruebas, despliegue y mantenimiento (\"shift left\"). Corregir una falla en diseño es mucho más barato que en producción. Su fin no es la velocidad ni el costo de infraestructura, y cumplir auditorías es una consecuencia, no el objetivo único."
+    },
+    {
+      "topic": "Requisitos de seguridad",
+      "statement": "¿Qué requisito de seguridad busca asegurar que una entidad no pueda negar la autoría de una acción realizada (ej. firma de contrato, transferencia)?",
+      "options": [
+        "No repudio.",
+        "Autorización.",
+        "Confidencialidad.",
+        "Disponibilidad."
+      ],
+      "correctIndex": 0,
+      "justification": "El no repudio garantiza que existe evidencia verificable de quién realizó una acción (firmas digitales, logs íntegros con sello de tiempo), de modo que el autor no pueda negarla después. La autorización decide qué puede hacer alguien, la confidencialidad protege que no se lea información y la disponibilidad que el servicio esté accesible."
+    },
+    {
+      "topic": "S-SDLC",
+      "statement": "Durante la fase de requisitos de un S-SDLC, ¿cuál es la actividad de seguridad más relevante para prevenir fallos de diseño costosos posteriormente?",
+      "options": [
+        "Configurar firewalls de red perimetrales.",
+        "Escribir pruebas unitarias para cada función.",
+        "Implementar pruebas de penetración automatizadas.",
+        "Realizar un modelado de amenazas inicial basado en los casos de uso y requerimientos funcionales."
+      ],
+      "correctIndex": 3,
+      "justification": "En la fase de requisitos todavía no hay código que probar ni infraestructura que configurar. Lo que más valor aporta es el modelado de amenazas inicial: identificar vectores de ataque a partir de los casos de uso y convertirlos en requisitos de seguridad antes de diseñar. Pruebas unitarias y pentests pertenecen a fases posteriores."
+    },
+    {
+      "topic": "Diseño seguro",
+      "statement": "¿Qué patrón de diseño de seguridad ayuda a reducir la superficie de ataque canalizando todas las solicitudes a través de un único punto de entrada y validación?",
+      "options": [
+        "Modelo Vista Controlador (MVC).",
+        "Singleton.",
+        "Active Record.",
+        "Intercepting Filter / API Gateway centralizado."
+      ],
+      "correctIndex": 3,
+      "justification": "Intercepting Filter (o un API Gateway) intercepta cada solicitud antes de llegar a la lógica de negocio y aplica de forma centralizada autenticación, autorización, validación y rate limiting. Un único punto de control reduce la superficie de ataque y evita olvidos. MVC organiza capas, Singleton controla instancias y Active Record mapea datos: ninguno es un control de seguridad."
+    },
+    {
+      "topic": "Malware",
+      "statement": "¿Qué tipo de malware se disfraza como software legítimo pero realiza acciones maliciosas una vez ejecutado?",
+      "options": [
+        "Troyano (Trojan Horse).",
+        "Adware.",
+        "Spyware.",
+        "Ransomware."
+      ],
+      "correctIndex": 0,
+      "justification": "Como el caballo de Troya, el troyano se presenta como un programa útil o legítimo para que el usuario lo instale; una vez ejecutado abre puertas traseras, roba datos o descarga otro malware. Adware muestra publicidad, spyware espía y ransomware cifra para extorsionar; cualquiera de ellos puede llegar dentro de un troyano, pero el disfraz es lo que define al troyano."
+    },
+    {
+      "topic": "Ataques de red",
+      "statement": "¿Qué tipo de ataque intenta agotar los recursos de un servidor (CPU, memoria, conexiones) enviando un gran volumen de tráfico malicioso desde una ÚNICA fuente?",
+      "options": [
+        "Man-in-the-Middle (MitM).",
+        "Inyección SQL.",
+        "Denegación de Servicio (DoS).",
+        "Denegación de Servicio Distribuido (DDoS)."
+      ],
+      "correctIndex": 2,
+      "justification": "La clave está en \"única fuente\": eso es un DoS. Si el tráfico viniera de muchas fuentes (por ejemplo una botnet) sería DDoS. MitM intercepta comunicaciones e inyección SQL manipula consultas; ninguno busca agotar recursos."
+    },
+    {
+      "topic": "Principios de diseño seguro",
+      "statement": "¿Qué describe la \"Economía de Mecanismos\" (Economy of Mechanism) como principio de diseño seguro?",
+      "options": [
+        "Basar la seguridad en algoritmos públicamente conocidos y revisados (Diseño Abierto).",
+        "Asegurar que todos los accesos sean mediados por un control centralizado (Mediación Completa).",
+        "Mantener el diseño de seguridad lo más simple y pequeño posible. Diseños complejos son más difíciles de probar y más propensos a contener errores.",
+        "Utilizar múltiples mecanismos de seguridad redundantes (Defensa en Profundidad)."
+      ],
+      "correctIndex": 2,
+      "justification": "Economía de mecanismos (Saltzer y Schroeder) significa simplicidad: cuanto más pequeño y simple es un mecanismo de seguridad, más fácil es revisarlo, probarlo y confiar en él. Las demás opciones describen otros principios válidos, pero distintos, y vienen nombrados entre paréntesis: Diseño Abierto, Mediación Completa y Defensa en Profundidad."
+    },
+    {
+      "topic": "Principios de diseño seguro",
+      "statement": "¿Qué implica el principio de \"Economía de Mecanismos\" en el diseño de software seguro?",
+      "options": [
+        "Mantener el diseño de seguridad lo más simple y pequeño posible, ya que la complejidad aumenta la probabilidad de errores y vulnerabilidades.",
+        "No gastar dinero en herramientas de seguridad.",
+        "Usar el software más barato disponible.",
+        "Usar algoritmos de cifrado cortos para ahorrar CPU."
+      ],
+      "correctIndex": 0,
+      "justification": "\"Economía\" aquí no se refiere a dinero ni a ahorrar recursos de CPU, sino a economía de diseño: mecanismos simples y pequeños. La complejidad es enemiga de la seguridad porque esconde errores y dificulta la revisión. Las opciones sobre costos y claves cortas son trampas por la palabra \"economía\"."
+    },
+    {
+      "topic": "Autenticación",
+      "statement": "¿Qué técnica utiliza un atacante en un ataque \"Credential Stuffing\"?",
+      "options": [
+        "Explotar una vulnerabilidad de inyección SQL para extraer hashes de contraseñas.",
+        "Interceptar contraseñas enviadas sobre HTTP.",
+        "Adivinar contraseñas usando listas de palabras comunes (ataque de diccionario).",
+        "Probar credenciales (usuario/contraseña) robadas de una brecha de datos en OTROS sitios web, aprovechando la reutilización de contraseñas por parte de los usuarios."
+      ],
+      "correctIndex": 3,
+      "justification": "Credential Stuffing \"rellena\" formularios de login con pares usuario/contraseña reales filtrados en otras brechas, apostando a que la gente reutiliza contraseñas. Se diferencia del ataque de diccionario (adivina contraseñas comunes) en que usa credenciales ya válidas en otro sitio. Se mitiga con MFA, rate limiting y detección de contraseñas filtradas."
+    },
+    {
+      "topic": "Cabeceras HTTP",
+      "statement": "¿Qué ataque específico podría prevenirse usando la cabecera HTTP X-Content-Type-Options: nosniff?",
+      "options": [
+        "Fuga de información a través de la cabecera \"Server\".",
+        "Cross-Site Scripting (XSS) reflejado.",
+        "Ataques de \"MIME Sniffing\", donde el navegador intenta adivinar el tipo de contenido de un recurso ignorando la cabecera Content-Type, lo que podría llevar a interpretar un archivo de texto como HTML o script si contiene ciertos patrones.",
+        "Clickjacking."
+      ],
+      "correctIndex": 2,
+      "justification": "\"nosniff\" literalmente le dice al navegador \"no olfatees\": debe respetar el Content-Type declarado en lugar de adivinarlo. Así un archivo subido como texto o imagen no se ejecuta como HTML/JavaScript. Clickjacking se previene con X-Frame-Options o CSP frame-ancestors, XSS principalmente con codificación de salida y CSP, y la fuga por \"Server\" ocultando esa cabecera."
+    },
+    {
+      "topic": "Validación de entradas",
+      "statement": "¿Por qué no se debe depender únicamente de la validación del lado del cliente?",
+      "options": [
+        "Porque puede ser fácilmente manipulada o deshabilitada.",
+        "Porque hace más lento el procesamiento.",
+        "Porque genera errores de compatibilidad.",
+        "Porque aumenta el consumo de recursos."
+      ],
+      "correctIndex": 0,
+      "justification": "El cliente está bajo control del usuario: puede desactivar JavaScript, editar el HTML o enviar la petición directamente a la API sin pasar por el formulario. Por eso la validación del cliente es solo una ayuda de usabilidad y la validación real debe repetirse en el servidor. Las otras opciones hablan de rendimiento o compatibilidad, que no son el problema de seguridad."
+    },
+    {
+      "topic": "Inyección",
+      "statement": "El siguiente pseudocódigo construye una consulta usando concatenación de strings: id_usuario = LEER_PARAMETRO(\"user-id\"); query = \"SELECT * FROM users WHERE id = '\" + id_usuario + \"'\"; EJECUTAR_SQL(query). ¿Cuál es la vulnerabilidad y la solución obligatoria?",
+      "options": [
+        "Cross-Site Scripting (XSS); solución: usar codificación de salida HTML.",
+        "Inyección de comandos; solución: evitar llamadas al sistema operativo.",
+        "Path Traversal; solución: validar que no contenga ../.",
+        "Inyección SQL (SQL Injection); solución: usar sentencias preparadas (Prepared Statements) o consultas parametrizadas."
+      ],
+      "correctIndex": 3,
+      "justification": "La entrada del usuario se concatena dentro del texto de una consulta SQL, así que un valor como ' OR '1'='1 cambia la lógica de la consulta: es Inyección SQL. La solución obligatoria son las consultas parametrizadas, que envían el SQL y los datos por separado para que el dato nunca se interprete como código. No hay HTML (XSS), comando de sistema operativo ni ruta de archivo involucrados."
+    },
+    {
+      "topic": "Pruebas de seguridad",
+      "statement": "¿Qué tipo de prueba de seguridad se enfoca en verificar que los controles de acceso funcionen como se espera, asegurando que los usuarios solo puedan acceder a los recursos y realizar las acciones para las que están autorizados?",
+      "options": [
+        "Pruebas de inyección.",
+        "Pruebas de control de acceso / autorización.",
+        "Pruebas de gestión de sesión.",
+        "Pruebas de criptografía."
+      ],
+      "correctIndex": 1,
+      "justification": "Verificar que cada usuario solo acceda a lo que le corresponde es exactamente probar la autorización: intentar acceder a recursos de otro usuario (IDOR/BOLA), escalar a funciones de administrador, etc. Las pruebas de sesión verifican tokens y expiración, las de inyección la manipulación de intérpretes y las de criptografía el cifrado."
+    },
+    {
+      "topic": "Pruebas de seguridad",
+      "statement": "Compare SAST y SCA en términos de lo que analizan y el tipo de vulnerabilidades que típicamente encuentran.",
+      "options": [
+        "SAST analiza la red; SCA analiza la base de datos.",
+        "SAST analiza el código fuente propio; SCA analiza las librerías de terceros (dependencias).",
+        "SAST es dinámico; SCA es estático.",
+        "Ambas hacen lo mismo."
+      ],
+      "correctIndex": 1,
+      "justification": "SAST (Static Application Security Testing) revisa el código que escribe tu equipo sin ejecutarlo, buscando fallas como inyecciones o secretos hardcodeados. SCA (Software Composition Analysis) inventaria las dependencias de terceros y las compara con bases de vulnerabilidades conocidas (CVE) y licencias. SAST no es dinámico (eso es DAST) y ninguna de las dos analiza la red."
+    },
+    {
+      "topic": "Criptografía",
+      "statement": "¿Qué técnica criptográfica produce una salida de longitud fija (hash) a partir de una entrada de longitud variable, siendo computacionalmente inviable encontrar la entrada original o dos entradas que produzcan el mismo hash?",
+      "options": [
+        "Función hash criptográfica (ej. SHA-256).",
+        "Cifrado asimétrico (ej. RSA).",
+        "Cifrado simétrico (ej. AES).",
+        "Esteganografía."
+      ],
+      "correctIndex": 0,
+      "justification": "La definición describe las propiedades de una función hash criptográfica: salida de tamaño fijo, resistencia a preimagen (no se puede recuperar la entrada) y a colisiones. El cifrado, simétrico o asimétrico, es reversible con la clave y su salida depende del tamaño de la entrada; la esteganografía oculta información dentro de otra, no la resume."
+    },
+    {
+      "topic": "Pruebas de seguridad",
+      "statement": "En el contexto de pruebas de seguridad, ¿qué significa \"Fuzzing\"?",
+      "options": [
+        "Un análisis de las dependencias de terceros.",
+        "Un escaneo dinámico que sigue enlaces y envía payloads conocidos.",
+        "Una revisión manual detallada del código fuente.",
+        "Una técnica de prueba automatizada que consiste en proporcionar datos inválidos, inesperados o aleatorios (\"fuzz\") como entrada a un programa para monitorear caídas, aserciones fallidas o posibles vulnerabilidades de seguridad."
+      ],
+      "correctIndex": 3,
+      "justification": "El fuzzing bombardea un programa con entradas malformadas o aleatorias de forma automática y observa si se cae, se cuelga o se comporta de forma anómala, revelando errores de manejo de entradas (desbordamientos, excepciones no controladas). El análisis de dependencias es SCA, el escaneo que sigue enlaces es un escáner DAST y la revisión manual es code review."
+    },
+    {
+      "topic": "Integridad de datos",
+      "statement": "En una transacción compleja (ej. comprar producto y ganar puntos), ¿cómo puede un mal uso de SAVEPOINT y ROLLBACK TO SAVEPOINT causar pérdida de integridad?",
+      "options": [
+        "Haciendo ROLLBACK de toda la transacción si los puntos no están disponibles.",
+        "Los SAVEPOINT bloquean la base de datos y causan DoS.",
+        "Permitiendo que la parte de \"ganar puntos\" se confirme (COMMIT), pero la parte de \"pagar producto\" se revierta a un SAVEPOINT previo, generando puntos sin compra.",
+        "Los SAVEPOINT solo se usan para acelerar el COMMIT final."
+      ],
+      "correctIndex": 2,
+      "justification": "Una transacción debe ser atómica: o se aplican el pago y los puntos juntos, o ninguno. Si se revierte parcialmente al SAVEPOINT el pago, pero lo de los puntos queda confirmado, el sistema queda inconsistente (puntos sin compra). Revertir toda la transacción es justamente el comportamiento correcto; los SAVEPOINT no causan DoS ni aceleran el COMMIT."
+    },
+    {
+      "topic": "Inyección",
+      "statement": "¿Qué ventaja principal ofrece el uso de \"Prepared Statements\" (o consultas parametrizadas) en la interacción con bases de datos?",
+      "options": [
+        "Permite ejecutar múltiples sentencias SQL en una sola llamada.",
+        "Elimina la necesidad de validar los tipos de datos en la aplicación.",
+        "Mejora significativamente el rendimiento de todas las consultas a la base de datos.",
+        "Previene eficazmente las vulnerabilidades de Inyección SQL al separar el código SQL de los datos del usuario."
+      ],
+      "correctIndex": 3,
+      "justification": "En una consulta parametrizada la estructura SQL se compila primero y los valores se envían aparte, así que la entrada del usuario siempre se trata como dato y nunca como código. Esa separación es su ventaja de seguridad principal. No eliminan la necesidad de validar entradas (defensa en profundidad), no ejecutan múltiples sentencias y la mejora de rendimiento es secundaria y no aplica a todas las consultas."
+    },
+    {
+      "topic": "Pruebas de seguridad",
+      "statement": "¿Cuál es el propósito de la herramienta OWASP ZAP (Zed Attack Proxy)?",
+      "options": [
+        "Verificar la seguridad de las dependencias de terceros (SCA).",
+        "Analizar el código fuente de forma estática (SAST).",
+        "Actuar como un proxy de intercepción y realizar escaneos de seguridad dinámicos (DAST) en aplicaciones web para encontrar vulnerabilidades.",
+        "Modelar amenazas en la fase de diseño."
+      ],
+      "correctIndex": 2,
+      "justification": "El propio nombre lo indica: Attack Proxy. ZAP se ubica entre el navegador y la aplicación para interceptar y modificar tráfico, y ejecuta escaneos dinámicos (DAST) contra la aplicación en funcionamiento. No lee código fuente (SAST), no analiza dependencias (SCA, p. ej. Dependency-Check) ni modela amenazas (p. ej. Threat Dragon)."
+    },
+    {
+      "topic": "Validación de entradas",
+      "statement": "Una aplicación permite ingresar el precio de un producto. Si un usuario ingresa accidentalmente \"100.00a\" en lugar de \"100.00\", ¿qué control de seguridad previene esta modificación \"sin dolo\" que corrompe la integridad del dato?",
+      "options": [
+        "Cifrado de la base de datos.",
+        "Autenticación Multifactor (MFA).",
+        "Uso de HTTPS.",
+        "Validación estricta del tipo de dato y formato (whitelist) en el backend."
+      ],
+      "correctIndex": 3,
+      "justification": "La integridad se ve amenazada tanto por ataques como por errores sin intención. Validar en el servidor que el valor cumpla exactamente el tipo y formato permitido (lista blanca: solo dígitos y un punto decimal) rechaza \"100.00a\" antes de guardarlo. El cifrado, MFA y HTTPS protegen confidencialidad o identidad, pero aceptarían el dato corrupto."
+    },
+    {
+      "topic": "Auditoría y logging",
+      "statement": "¿Qué requisito de auditoría (logging) es crítico para el análisis forense?",
+      "options": [
+        "Registrar únicamente los errores del sistema.",
+        "No registrar nada para ahorrar espacio.",
+        "Registrar eventos de éxito y fallo en autenticación y autorización, incluyendo \"quién\", \"qué\", \"cuándo\" y \"desde dónde\".",
+        "Registrar contraseñas en texto plano."
+      ],
+      "correctIndex": 2,
+      "justification": "Para reconstruir un incidente se necesita saber quién hizo qué, cuándo y desde dónde, tanto en los intentos exitosos como en los fallidos (un patrón de fallos seguido de un éxito revela un ataque de fuerza bruta). Registrar solo errores deja huecos, no registrar impide la investigación, y registrar contraseñas es en sí mismo una vulnerabilidad grave."
+    },
+    {
+      "topic": "Cabeceras HTTP",
+      "statement": "Un servidor está configurado con add_header X-Frame-Options \"SAMEORIGIN\";. ¿Qué previene esta cabecera?",
+      "options": [
+        "Clickjacking (al impedir que la página se cargue en iframes externos).",
+        "XSS.",
+        "SQL Injection.",
+        "DoS."
+      ],
+      "correctIndex": 0,
+      "justification": "X-Frame-Options controla si la página puede mostrarse dentro de un <frame>/<iframe>. Con SAMEORIGIN solo el propio sitio puede enmarcarla, así un sitio malicioso no puede superponerla de forma invisible para robar clics (Clickjacking). No tiene ningún efecto sobre XSS, inyección SQL o DoS."
+    },
+    {
+      "topic": "XSS",
+      "statement": "Una aplicación permite comentarios y los muestra usando una función que interpreta HTML (FIJAR_HTML_EN_PANTALLA). Si comentario_usuario contiene <img src=x onerror=alert('XSS')>, ¿qué sucederá?",
+      "options": [
+        "Se muestra el texto del script pero no se ejecuta.",
+        "Error de base de datos.",
+        "Nada, el navegador lo bloquea.",
+        "Se ejecuta el script (XSS reflejado/almacenado)."
+      ],
+      "correctIndex": 3,
+      "justification": "Como la función inserta el contenido como HTML (similar a innerHTML), el navegador crea una etiqueta <img> real; la imagen \"x\" falla al cargar y dispara el manejador onerror, ejecutando JavaScript: es XSS (almacenado si el comentario se guarda). Se mostraría como texto solo si se codificara la salida. Los navegadores no bloquean esto por defecto y la base de datos no interviene."
+    },
+    {
+      "topic": "Ataques web",
+      "statement": "¿Qué tipo de vulnerabilidad se explota en un ataque \"HTTP Request Smuggling\"?",
+      "options": [
+        "El secuestro de una sesión HTTP válida utilizando un token robado.",
+        "La inconsistencia en la interpretación de límites de solicitudes HTTP (ej. Content-Length vs Transfer-Encoding) entre proxies y servidores backend, permitiendo a un atacante enviar una segunda solicitud maliciosa dentro de una primera solicitud aparentemente inocua.",
+        "La inyección de cabeceras HTTP adicionales para realizar ataques como cache poisoning o XSS.",
+        "La falsificación de una solicitud desde el navegador de la víctima a otro sitio donde está autenticada (CSRF)."
+      ],
+      "correctIndex": 1,
+      "justification": "\"Smuggling\" es contrabando: se esconde una solicitud dentro de otra. Ocurre cuando el proxy frontal y el backend no coinciden en dónde termina una petición (uno usa Content-Length y el otro Transfer-Encoding: chunked), y la parte \"sobrante\" se interpreta como una nueva petición. Secuestro de sesión, inyección de cabeceras y CSRF son ataques distintos."
+    },
+    {
+      "topic": "Cifrado en tránsito",
+      "statement": "En el desarrollo web seguro, ¿qué papel juega el protocolo TLS/SSL y qué medida de seguridad fundamental garantiza?",
+      "options": [
+        "TLS/SSL solo garantiza que el servidor verifique la identidad del cliente (navegador), evitando que bots maliciosos accedan al sitio web.",
+        "TLS/SSL utiliza únicamente criptografía simétrica para el handshake inicial, lo que garantiza el no repudio de las transacciones web.",
+        "El principal papel de TLS/SSL es cifrar los datos una sola vez antes de que salgan del cliente; una vez en el servidor, el protocolo ya no tiene ninguna función de seguridad.",
+        "Es fundamental para proteger la comunicación entre el cliente (navegador) y el servidor. Garantiza la confidencialidad e integridad de los datos en tránsito."
+      ],
+      "correctIndex": 3,
+      "justification": "TLS protege el canal entre cliente y servidor: cifra para que nadie pueda leer el tráfico (confidencialidad), usa MAC/AEAD para detectar manipulaciones (integridad) y autentica al servidor con su certificado, evitando man-in-the-middle. El handshake usa criptografía asimétrica (no solo simétrica), normalmente autentica al servidor (no al cliente) y protege los datos en tránsito, no en reposo."
+    },
+    {
+      "topic": "SSRF",
+      "statement": "Analice el siguiente pseudocódigo: url_usuario = LEER_PARAMETRO_URL('imageUrl'); datos_imagen = HACER_REQUEST_HTTP_GET(url_usuario). Si un atacante proporciona url_usuario = \"http://169.254.169.254/latest/meta-data/\" o \"http://localhost/admin\", ¿qué vulnerabilidad se está explotando?",
+      "options": [
+        "Client-Side Request Forgery (CSRF).",
+        "Server-Side Request Forgery (SSRF).",
+        "Cross-Site Scripting (XSS).",
+        "Open Redirect (redirección abierta)."
+      ],
+      "correctIndex": 1,
+      "justification": "Es el SERVIDOR quien hace la petición HTTP a una URL controlada por el atacante, alcanzando recursos internos que no son accesibles desde fuera: 169.254.169.254 es el servicio de metadatos de la nube (con credenciales) y localhost/admin un panel interno. Eso es SSRF. Se mitiga con listas blancas de destinos y bloqueando direcciones internas. CSRF y Open Redirect ocurren en el navegador de la víctima."
+    },
+    {
+      "topic": "Gestión de sesiones",
+      "statement": "Una aplicación web almacena un token de sesión sensible en el localStorage del navegador (accesible por scripts). ¿Por qué esto se considera menos seguro que usar cookies con el atributo HttpOnly?",
+      "options": [
+        "Porque localStorage se borra al cerrar el navegador.",
+        "Porque localStorage es accesible vía JavaScript, haciéndolo vulnerable a robo por XSS.",
+        "Porque localStorage tiene menos capacidad.",
+        "Porque las cookies son más rápidas."
+      ],
+      "correctIndex": 1,
+      "justification": "Cualquier script que se ejecute en la página puede leer localStorage, así que un XSS basta para robar el token. Una cookie HttpOnly no es accesible desde JavaScript, lo que limita el impacto de un XSS. Además, localStorage NO se borra al cerrar el navegador (eso es sessionStorage), y la capacidad o velocidad no son el motivo de seguridad."
+    },
+    {
+      "topic": "Seguridad móvil",
+      "statement": "En seguridad móvil, ¿qué es el \"Swizzling\" de métodos (Objective-C/Swift) y por qué es un riesgo?",
+      "options": [
+        "La optimización automática de código realizada por el compilador.",
+        "Es una técnica que permite reemplazar la implementación de un método existente en tiempo de ejecución. Es un riesgo porque un atacante (o malware) podría usarlo para interceptar llamadas sensibles, modificar lógica de seguridad o robar datos dentro de la app.",
+        "Un tipo de ofuscación de código que renombra variables.",
+        "Una forma de gestionar la memoria en iOS."
+      ],
+      "correctIndex": 1,
+      "justification": "El runtime dinámico de Objective-C permite intercambiar la implementación de un método mientras la app se ejecuta (method swizzling). Es legítimo para depuración o analítica, pero un atacante con herramientas como Frida puede usarlo para saltarse validaciones (por ejemplo detección de jailbreak o certificate pinning) o capturar datos. No es optimización del compilador, ofuscación ni gestión de memoria."
+    },
+    {
+      "topic": "Seguridad móvil",
+      "statement": "¿Cuál es el riesgo de seguridad si una aplicación móvil almacena claves criptográficas directamente en el código fuente o en archivos de configuración no protegidos?",
+      "options": [
+        "Las claves podrían entrar en conflicto con otras variables del sistema.",
+        "El tamaño final del paquete de la aplicación aumentará considerablemente.",
+        "Las claves pueden ser fácilmente extraídas mediante ingeniería inversa del binario de la aplicación, comprometiendo todos los datos cifrados con ellas.",
+        "El rendimiento de la aplicación disminuirá debido al acceso constante a las claves."
+      ],
+      "correctIndex": 2,
+      "justification": "El APK/IPA está en manos del usuario y puede descompilarse con herramientas como jadx o apktool; las claves embebidas aparecen en texto claro. Una clave comprometida expone todos los datos cifrados con ella. Lo correcto es usar el almacén seguro del sistema (Android Keystore, iOS Keychain/Secure Enclave). Tamaño, rendimiento o conflictos de variables no son el riesgo real."
+    },
+    {
+      "topic": "Autenticación",
+      "statement": "Una aplicación web utiliza OAuth 2.0 (Authorization Code Grant) para permitir que los usuarios inicien sesión con Google. ¿Cuál de las siguientes es una vulnerabilidad crítica típica si el flujo no se implementa correctamente?",
+      "options": [
+        "SQL Injection.",
+        "XSS.",
+        "Man-in-the-Middle.",
+        "Cross-Site Request Forgery (CSRF) en el paso de callback."
+      ],
+      "correctIndex": 3,
+      "justification": "En Authorization Code, el usuario es redirigido a Google y vuelve al callback de la app con un código. Si la app no envía y verifica el parámetro \"state\" (o PKCE), un atacante puede forzar el callback con su propio código y vincular la cuenta de la víctima a la del atacante: CSRF en el callback. Otro punto crítico es validar estrictamente el redirect_uri. Las demás opciones no son específicas de OAuth."
+    },
+    {
+      "topic": "Seguridad en APIs",
+      "statement": "En el contexto de OWASP API Security Top 10, ¿qué implica la \"Gestión Inadecuada del Inventario\" (API9:2023)?",
+      "options": [
+        "La falta de limitación de velocidad (rate limiting) en las APIs.",
+        "El almacenamiento inseguro de las claves API utilizadas por los clientes.",
+        "La falta de visibilidad y documentación sobre todas las APIs expuestas por la organización (incluyendo versiones antiguas, endpoints olvidados, APIs \"shadow\"), lo que lleva a que no se apliquen controles de seguridad o parches adecuados.",
+        "El uso de un número excesivo de endpoints en una sola API."
+      ],
+      "correctIndex": 2,
+      "justification": "No se puede proteger lo que no se sabe que existe. API9 trata de las versiones antiguas (v1 aún publicada), endpoints de prueba o APIs \"shadow\" que siguen expuestas sin parches ni monitoreo. Como dice el temario, mantener un inventario actualizado previene vulnerabilidades no detectadas. El rate limiting corresponde a API4 (consumo de recursos)."
+    },
+    {
+      "topic": "Seguridad en APIs",
+      "statement": "Según el OWASP API Security Top 10, ¿qué vulnerabilidad ocurre cuando una API no valida correctamente si el usuario autenticado tiene permiso para acceder a un OBJETO específico (ej. un registro de base de datos)?",
+      "options": [
+        "API5:2023 - Broken Function Level Authorization.",
+        "API2:2023 - Broken Authentication.",
+        "API1:2023 - Broken Object Level Authorization (BOLA).",
+        "API3:2023 - Broken Object Property Level Authorization."
+      ],
+      "correctIndex": 2,
+      "justification": "BOLA (API1, la más crítica) ocurre cuando basta con cambiar un ID en la URL (/facturas/123 por /facturas/124) para ver objetos de otro usuario, porque la API verifica que estés autenticado pero no que el objeto te pertenezca. Function Level se refiere a funciones (endpoints de admin), Property Level a campos individuales de un objeto, y Broken Authentication a la verificación de identidad."
+    },
+    {
+      "topic": "Contenedores y nube",
+      "statement": "¿Cuál es el beneficio de seguridad de usar contenedores Docker con el flag --read-only para el sistema de archivos raíz?",
+      "options": [
+        "Permite al contenedor escribir logs en cualquier ubicación.",
+        "Facilita la actualización de paquetes dentro del contenedor en ejecución.",
+        "Mejora el rendimiento de lectura/escritura del contenedor.",
+        "Previene modificaciones en el sistema de archivos del contenedor en tiempo de ejecución, dificultando la persistencia de malware o la alteración de archivos críticos."
+      ],
+      "correctIndex": 3,
+      "justification": "Con el sistema de archivos raíz en solo lectura, un atacante que comprometa la aplicación no puede instalar herramientas, modificar binarios o configuraciones ni dejar malware persistente. Los directorios que realmente necesiten escritura se montan aparte (tmpfs o volúmenes). Impide justamente escribir en cualquier lugar o actualizar paquetes, y no es una optimización de rendimiento."
+    },
+    {
+      "topic": "Contenedores y nube",
+      "statement": "En el contexto de la seguridad en la nube, ¿qué describe el \"Modelo de Responsabilidad Compartida\" (Shared Responsibility Model)?",
+      "options": [
+        "Define qué aspectos de la seguridad son responsabilidad del proveedor de la nube (seguridad DE la nube: infraestructura física, hipervisor) y cuáles son responsabilidad del cliente (seguridad EN la nube: datos, configuración del SO, red, IAM).",
+        "Un modelo donde toda la seguridad recae únicamente en el cliente.",
+        "Un modelo donde toda la seguridad es gestionada automáticamente por el proveedor de la nube.",
+        "Un acuerdo legal que exime al proveedor de nube de cualquier responsabilidad por brechas de seguridad."
+      ],
+      "correctIndex": 0,
+      "justification": "La seguridad se reparte: el proveedor protege la infraestructura que opera (centros de datos, hardware, hipervisor), y el cliente lo que pone y configura encima (datos, identidades, permisos, configuración de red y del sistema operativo). La frontera cambia según IaaS, PaaS o SaaS, pero nunca es 100% de uno solo. La mayoría de brechas en la nube vienen de errores de configuración del cliente."
+    },
+    {
+      "topic": "Seguridad en IA",
+      "statement": "En el contexto de la seguridad de IA, ¿qué implica la \"Robustez\" de un modelo?",
+      "options": [
+        "La capacidad del modelo para mantener su rendimiento (precisión, etc.) incluso cuando se enfrenta a entradas inesperadas, ruidosas o adversariales (manipuladas).",
+        "El tamaño del modelo en términos de parámetros o espacio en disco.",
+        "La velocidad con la que el modelo puede procesar nuevas entradas (latencia).",
+        "La facilidad con la que se puede entender cómo el modelo toma sus decisiones (interpretabilidad)."
+      ],
+      "correctIndex": 0,
+      "justification": "Como indica el temario, la robustez mide la capacidad del modelo de seguir funcionando bien frente a entradas manipuladas o adversariales. Se fortalece con entrenamiento adversarial y evaluaciones continuas. Tamaño, latencia e interpretabilidad son otras propiedades del modelo, no su robustez."
+    },
+    {
+      "topic": "Seguridad en IA",
+      "statement": "En el contexto de la seguridad de IA, ¿qué es el \"Aprendizaje Federado\" (Federated Learning)?",
+      "options": [
+        "Un método para entrenar modelos usando exclusivamente datos sintéticos generados centralmente.",
+        "Un sistema para auditar modelos de IA desplegados en producción usando datos federales.",
+        "Una arquitectura donde múltiples modelos de IA compiten entre sí para mejorar la precisión.",
+        "Una técnica de entrenamiento donde los datos permanecen en los dispositivos locales (ej. teléfonos) y solo las actualizaciones del modelo (gradientes, pesos) se envían a un servidor central para agregación, mejorando la privacidad."
+      ],
+      "correctIndex": 3,
+      "justification": "En el aprendizaje federado el modelo viaja a los datos y no al revés: cada dispositivo entrena localmente y solo comparte las actualizaciones del modelo, que el servidor agrega. Los datos personales nunca salen del dispositivo, lo que mejora la privacidad. \"Federado\" no se refiere a datos del gobierno, ni a datos sintéticos, ni a modelos compitiendo (eso se parece a una GAN)."
+    },
+    {
+      "topic": "Requisitos de seguridad",
+      "statement": "¿Cuál es el propósito de definir \"Historias de Usuario de Seguridad\" (Security User Stories) o \"Evil User Stories\" en metodologías ágiles?",
+      "options": [
+        "Visibilizar los requisitos de seguridad en el backlog del producto para que sean priorizados y desarrollados.",
+        "Reemplazar el modelado de amenazas.",
+        "Hacer el trabajo más difícil para los desarrolladores.",
+        "Documentar los bugs encontrados en producción."
+      ],
+      "correctIndex": 0,
+      "justification": "En ágil, lo que no está en el backlog no se construye. Las historias de seguridad (\"como administrador quiero bloquear la cuenta tras 5 intentos fallidos\") y las evil user stories (\"como atacante quiero adivinar contraseñas por fuerza bruta\") convierten la seguridad en trabajo visible, estimable y priorizable. Complementan el modelado de amenazas, no lo reemplazan."
+    },
+    {
+      "topic": "Seguridad de redes",
+      "statement": "¿Cuál es el propósito de un \"Honeypot\" en seguridad de redes?",
+      "options": [
+        "Un servidor centralizado para recolectar logs de seguridad.",
+        "Un sistema para realizar copias de seguridad automáticas de datos críticos.",
+        "Actuar como un señuelo: un sistema intencionalmente vulnerable diseñado para atraer y atrapar a atacantes, permitiendo estudiar sus métodos y distraerlos de los sistemas reales.",
+        "Un tipo de firewall avanzado que utiliza inteligencia artificial."
+      ],
+      "correctIndex": 2,
+      "justification": "Un honeypot (\"tarro de miel\") es una trampa: parece un sistema real y vulnerable, pero no tiene uso legítimo, así que cualquier interacción con él es sospechosa. Sirve para detectar intrusos, estudiar sus técnicas y desviarlos de los activos reales. Recolectar logs es función de un SIEM; las copias de seguridad y los firewalls son otros controles."
+    },
+    {
+      "topic": "S-SDLC",
+      "statement": "¿Qué define la etapa de \"Diseño\" en el SDLC seguro?",
+      "options": [
+        "La implementación de la aplicación en el entorno de producción.",
+        "La creación de la arquitectura de la aplicación, incluyendo modelos de datos, interfaces y la planificación de controles de seguridad específicos.",
+        "La escritura del código fuente de la aplicación.",
+        "La evaluación de riesgos y definición de requisitos iniciales."
+      ],
+      "correctIndex": 1,
+      "justification": "En diseño se decide el \"cómo\": arquitectura, componentes, modelos de datos, interfaces y qué controles de seguridad se usarán (autenticación, cifrado, validaciones), aplicando principios de diseño seguro. La definición de requisitos es la fase anterior, la escritura de código es implementación y la puesta en producción es despliegue."
+    },
+    {
+      "topic": "Gestión de sesiones",
+      "statement": "Una aplicación genera IDs de sesión usando la hora actual del sistema (ej. OBTENER_HORA_ACTUAL_MILISEGUNDOS()). ¿Es seguro? ¿Por qué?",
+      "options": [
+        "No, porque es muy corto.",
+        "Sí, porque la hora cambia siempre.",
+        "No, porque es predecible para un atacante (Session Guessing / Hijacking).",
+        "Sí, si tiene milisegundos."
+      ],
+      "correctIndex": 2,
+      "justification": "Un ID de sesión debe ser impredecible. La hora es pública y secuencial: un atacante puede estimar cuándo se creó una sesión y probar los pocos milisegundos alrededor hasta dar con un ID válido y secuestrar la sesión. Que cambie o tenga milisegundos no aporta aleatoriedad. Lo correcto es un generador criptográficamente seguro (CSPRNG) con al menos 128 bits de entropía."
+    },
+    {
+      "topic": "Continuidad del negocio",
+      "statement": "¿Cuál de las siguientes es una métrica clave en la planificación de la continuidad del negocio y recuperación ante desastres (BCP/DRP) que define la cantidad máxima de pérdida de datos tolerable (medida en tiempo)?",
+      "options": [
+        "Recovery Time Objective (RTO).",
+        "Service Level Agreement (SLA).",
+        "Recovery Point Objective (RPO).",
+        "Maximum Tolerable Downtime (MTD)."
+      ],
+      "correctIndex": 2,
+      "justification": "RPO = Point: el punto en el tiempo al que se puede volver; responde \"¿cuántos datos (en horas o minutos) podemos perder?\" y define la frecuencia de los respaldos. RTO = Time: cuánto tiempo podemos tardar en restablecer el servicio. MTD es el tiempo máximo de inactividad antes de daños irreparables y el SLA es un acuerdo de nivel de servicio."
+    },
+    {
+      "topic": "Criptografía",
+      "statement": "¿Cuál es un error de implementación criptográfica común que puede llevar a vulnerabilidades?",
+      "options": [
+        "Usar algoritmos demasiado modernos o complejos; los algoritmos antiguos como DES son en realidad más seguros porque han sido probados por más tiempo.",
+        "Reutilizar el mismo vector de inicialización (IV) o nonce con la misma clave es una forma eficiente de acelerar el cifrado sin comprometer la seguridad.",
+        "Almacenar claves criptográficas directamente en el código fuente es una práctica segura porque solo los desarrolladores tienen acceso al repositorio.",
+        "Un error común es el uso de claves débiles o predecibles, o la mala gestión de las claves (como almacenarlas en texto plano)."
+      ],
+      "correctIndex": 3,
+      "justification": "La criptografía suele fallar por la gestión de claves, no por el algoritmo: claves débiles, predecibles o guardadas en texto plano anulan cualquier cifrado. Las otras opciones presentan malas prácticas como si fueran buenas: DES está roto, reutilizar IV/nonce con la misma clave sí compromete la seguridad, y las claves en el repositorio son una vulnerabilidad."
+    },
+    {
+      "topic": "Modelado de amenazas",
+      "statement": "En el modelado de amenazas con DREAD, ¿qué evalúa la \"A\" (Affected Users)?",
+      "options": [
+        "La cantidad o porcentaje de usuarios que se verían afectados si la amenaza se materializa.",
+        "La facilidad para reproducir el ataque.",
+        "La facilidad con la que un atacante puede descubrir la vulnerabilidad.",
+        "El daño potencial total causado por la amenaza (financiero, reputacional, etc.)."
+      ],
+      "correctIndex": 0,
+      "justification": "DREAD = Damage (daño), Reproducibility (reproducibilidad), Exploitability (explotabilidad), Affected users (usuarios afectados) y Discoverability (descubribilidad). La A mide cuántos usuarios sufrirían el impacto. Las otras opciones describen la R, la D final (Discoverability) y la D inicial (Damage)."
+    },
+    {
+      "topic": "Seguridad de redes",
+      "statement": "¿Qué tecnología de seguridad de red permite crear una conexión cifrada y segura entre un dispositivo remoto (ej. empleado trabajando desde casa) y la red corporativa?",
+      "options": [
+        "Red Privada Virtual (VPN - Virtual Private Network).",
+        "Balanceador de carga (Load Balancer).",
+        "Firewall de Aplicación Web (WAF).",
+        "Sistema de Detección de Intrusos (IDS)."
+      ],
+      "correctIndex": 0,
+      "justification": "Una VPN crea un túnel cifrado sobre una red pública (Internet) para que el dispositivo remoto se comporte como si estuviera dentro de la red corporativa. El balanceador reparte tráfico, el WAF filtra ataques a aplicaciones web y el IDS detecta intrusiones; ninguno establece un canal cifrado de acceso remoto."
+    },
+    {
+      "topic": "Gestión de riesgos",
+      "statement": "¿Qué representa un \"Activo\" en el contexto de la gestión de riesgos de seguridad?",
+      "options": [
+        "Una amenaza potencial como un hacker o malware.",
+        "Un control de seguridad implementado, como un firewall.",
+        "Una vulnerabilidad conocida en un sistema operativo.",
+        "Cualquier recurso de valor para la organización que necesita ser protegido (ej. datos de clientes, propiedad intelectual, reputación, infraestructura, sistemas)."
+      ],
+      "correctIndex": 3,
+      "justification": "En gestión de riesgos: el activo es lo que tiene valor y se protege; la amenaza es lo que puede dañarlo (hacker, malware); la vulnerabilidad es la debilidad que la amenaza explota; y el control es la medida que reduce el riesgo (firewall). Riesgo = amenaza explotando una vulnerabilidad sobre un activo. Los activos pueden ser intangibles, como la reputación."
+    },
+    {
+      "topic": "Autenticación",
+      "statement": "¿Qué práctica recomendada por OWASP ayuda a prevenir que un atacante utilice múltiples intentos para adivinar códigos de verificación enviados por SMS o email (ej. para MFA o recuperación de contraseña)?",
+      "options": [
+        "No registrar los intentos fallidos para no alertar al atacante.",
+        "Permitir que los códigos de verificación sean válidos durante varias horas.",
+        "Enviar códigos de verificación muy cortos (4 dígitos).",
+        "Implementar rate limiting (limitación de intentos) y CAPTCHA después de pocos intentos fallidos."
+      ],
+      "correctIndex": 3,
+      "justification": "Un código de 6 dígitos tiene un millón de combinaciones: sin límite de intentos, un script lo adivina rápidamente. Limitar intentos (y bloquear o exigir CAPTCHA tras pocos fallos) hace inviable la fuerza bruta. Las demás opciones empeoran la seguridad: códigos más cortos o de larga vigencia facilitan adivinarlos, y no registrar intentos impide detectar el ataque."
+    },
+    {
+      "topic": "Criptografía",
+      "statement": "¿Qué técnica criptográfica es fundamental para asegurar la integridad de un activo de información (como un documento o un log), permitiendo detectar cualquier modificación no autorizada (con dolo o sin dolo)?",
+      "options": [
+        "Almacenamiento en la nube (ej. S3).",
+        "Compresión de datos (ej. ZIP).",
+        "Función hash criptográfica (ej. SHA-256).",
+        "Cifrado simétrico (ej. AES)."
+      ],
+      "correctIndex": 2,
+      "justification": "Un hash funciona como huella digital: si cambia un solo bit del documento, el hash cambia por completo. Comparando el hash guardado con el recalculado se detecta cualquier alteración, intencional o accidental. El cifrado simétrico protege la confidencialidad (por sí solo no garantiza integridad), y el almacenamiento o la compresión no son controles de integridad."
+    },
+    {
+      "topic": "Criptografía",
+      "statement": "Una aplicación almacena contraseñas usando: hash_almacenado = FUNCION_HASH_MD5(password_usuario). ¿Cuál es el principal problema de seguridad?",
+      "options": [
+        "MD5 es criptográficamente roto y rápido (fácil de crackear con rainbow tables).",
+        "MD5 es demasiado lento.",
+        "No es compatible con UTF-8.",
+        "Ocupa mucho espacio."
+      ],
+      "correctIndex": 0,
+      "justification": "Para contraseñas, que el hash sea rápido es un defecto: una GPU calcula miles de millones de MD5 por segundo, y sin sal existen rainbow tables precalculadas. Además MD5 tiene colisiones conocidas. Las contraseñas deben guardarse con algoritmos lentos y con sal como bcrypt, scrypt o Argon2 (hashing reforzado con salado y múltiples iteraciones, como indica el temario). MD5 no es lento, es todo lo contrario."
+    },
+    {
+      "topic": "Control de acceso",
+      "statement": "Analice el pseudocódigo de un endpoint de API que borra usuarios: FUNCION ELIMINAR_USUARIO(id_a_borrar, usuario_logueado): // No se verifica si usuario_logueado tiene permiso para borrar id_a_borrar; BORRAR_DE_BD(id_a_borrar). ¿Qué táctica de ataque se está facilitando?",
+      "options": [
+        "Phishing.",
+        "Man-in-the-Middle en la conexión.",
+        "Escalada de privilegios / modificación de datos no autorizada (un usuario normal borrando a otro).",
+        "Denegación de Servicio (DoS) por consumo de CPU."
+      ],
+      "correctIndex": 2,
+      "justification": "El endpoint autentica (sabe quién es usuario_logueado) pero no autoriza (no verifica si puede borrar a esa persona). Cualquier usuario puede ejecutar una acción de administrador o borrar cuentas ajenas: escalada de privilegios y modificación no autorizada (relacionado con BOLA/BFLA). Se corrige validando la autorización en cada solicitud, aplicando mínimo privilegio."
+    },
+    {
+      "topic": "Cifrado en tránsito",
+      "statement": "Una aplicación genera un token de reseteo de contraseña y lo envía en la URL: http://example.com/reset?token=XYZ123. ¿Cuál es el riesgo principal de usar \"http\" en lugar de \"https\"?",
+      "options": [
+        "El token es muy corto.",
+        "Intercepción del token (sniffing) al viajar en texto plano por la red.",
+        "El navegador bloqueará la página.",
+        "El usuario no sabrá usarlo."
+      ],
+      "correctIndex": 1,
+      "justification": "Con HTTP toda la petición, incluida la URL con el token, viaja sin cifrar. Cualquiera en la misma red (Wi-Fi pública, proxy, ISP) puede capturarlo y usarlo para cambiar la contraseña de la víctima y tomar su cuenta. HTTPS/TLS cifra el canal. La longitud del token es otro tema, y el navegador normalmente no bloquea HTTP."
+    },
+    {
+      "topic": "Dependencias de terceros",
+      "statement": "Un desarrollador quiere utilizar una librería de terceros para procesar datos, pero esta no ha sido actualizada en más de dos años. ¿Cuál es la acción más recomendable desde la perspectiva de desarrollo seguro?",
+      "options": [
+        "Clonar el repositorio y modificarlo manualmente para evitar dependencias externas.",
+        "Analizar vulnerabilidades conocidas mediante herramientas como OWASP Dependency-Check o Snyk antes de incluirla.",
+        "Usar la librería porque sigue funcionando correctamente.",
+        "Revisar la reputación del autor y continuar si es confiable."
+      ],
+      "correctIndex": 1,
+      "justification": "Una librería sin mantenimiento puede acumular CVE sin parchear (OWASP A06: componentes vulnerables y obsoletos). Antes de adoptarla hay que analizarla con herramientas SCA como Dependency-Check o Snyk y decidir con evidencia. \"Funciona\" no significa \"es segura\", la reputación del autor no detecta vulnerabilidades, y bifurcarla te convierte en responsable de mantenerla."
+    },
+    {
+      "topic": "Inyección",
+      "statement": "¿Qué tipo de vulnerabilidad explota un atacante que logra incluir un archivo LOCAL del servidor (ej. /etc/passwd) en la respuesta de una página web debido a una validación insuficiente del nombre de archivo?",
+      "options": [
+        "Remote File Inclusion (RFI).",
+        "Path Traversal.",
+        "Server-Side Request Forgery (SSRF).",
+        "Local File Inclusion (LFI)."
+      ],
+      "correctIndex": 3,
+      "justification": "La palabra clave es \"incluir un archivo local\": LFI ocurre cuando la aplicación incluye o muestra un archivo del propio servidor cuyo nombre controla el atacante (p. ej. ?page=../../etc/passwd). Path Traversal es la técnica de navegación con ../ que suele usarse para lograrlo, RFI incluye archivos remotos y SSRF hace peticiones de red desde el servidor."
+    },
+    {
+      "topic": "Cabeceras HTTP",
+      "statement": "¿Cuál es el propósito de la cabecera HTTP \"Referrer-Policy\"?",
+      "options": [
+        "Controlar cuánta información de la URL de origen (referrer) se incluye en las solicitudes que se hacen desde la página actual a otros sitios. Ayuda a prevenir la fuga de información sensible en las URLs.",
+        "Prevenir el Clickjacking (como X-Frame-Options).",
+        "Mitigar XSS reflejado (como X-XSS-Protection, aunque obsoleto).",
+        "Forzar el uso de HTTPS (como HSTS)."
+      ],
+      "correctIndex": 0,
+      "justification": "Al hacer clic en un enlace o cargar un recurso externo, el navegador envía la cabecera Referer con la URL de origen, que puede contener tokens o datos personales. Referrer-Policy (p. ej. strict-origin-when-cross-origin o no-referrer) limita qué se envía. Las otras opciones describen las funciones de X-Frame-Options, X-XSS-Protection y HSTS."
+    },
+    {
+      "topic": "Cabeceras HTTP",
+      "statement": "¿Cuál es el propósito de la cabecera HTTP \"Content-Security-Policy\" (CSP)?",
+      "options": [
+        "Forzar el uso de HTTPS en todas las comunicaciones futuras (similar a HSTS).",
+        "Evitar que el navegador interprete archivos con un tipo MIME incorrecto (como X-Content-Type-Options).",
+        "Controlar qué información de referente se envía en las solicitudes.",
+        "Definir políticas que controlan qué recursos (scripts, CSS, imágenes) puede cargar el navegador, mitigando XSS y otros ataques de inyección."
+      ],
+      "correctIndex": 3,
+      "justification": "CSP es una lista blanca de orígenes desde los que la página puede cargar scripts, estilos, imágenes o frames (p. ej. script-src 'self'). Aunque un atacante logre inyectar un <script>, el navegador se negará a ejecutarlo si no cumple la política, mitigando XSS. Las otras opciones describen HSTS, nosniff y Referrer-Policy."
+    },
+    {
+      "topic": "Inyección",
+      "statement": "Si la variable InputUsuario contiene un intento de inyección SQL (ej. ' OR 1=1 --), ¿qué sucederá? InputUsuario = LEER_PARAMETRO(\"userNu\"); query = \"SELECT name FROM users WHERE userNu = ?\"; EJECUTAR_SQL(query, PARAMETRO(1, InputUsuario))",
+      "options": [
+        "La base de datos arrojará un error de sintaxis SQL.",
+        "El sistema se bloqueará por seguridad.",
+        "La entrada será tratada estrictamente como datos literales (texto), neutralizando el intento de inyección.",
+        "Se ejecutará la inyección SQL y devolverá todos los usuarios."
+      ],
+      "correctIndex": 2,
+      "justification": "El \"?\" indica una consulta parametrizada: la estructura SQL ya está definida y el valor se enlaza como dato. La base buscará literalmente un usuario cuyo userNu sea el texto \"' OR 1=1 --\", no encontrará ninguno y no ejecutará nada inyectado. No hay error de sintaxis porque el texto nunca forma parte del SQL, y tampoco hay bloqueo."
+    },
+    {
+      "topic": "Autenticación",
+      "statement": "¿Cuál de las siguientes prácticas debe aplicarse al diseñar un flujo de autenticación seguro?",
+      "options": [
+        "Implementar multifactor (MFA) y expiración de sesión.",
+        "Almacenar contraseñas en cookies.",
+        "Usar tokens permanentes.",
+        "Permitir autenticación solo por IP."
+      ],
+      "correctIndex": 0,
+      "justification": "La autenticación robusta incluye contraseñas fuertes, MFA (una contraseña robada no basta) y gestión segura de sesiones con expiración (un token robado deja de servir). Guardar contraseñas en cookies las expone, los tokens permanentes nunca caducan si se filtran y la IP es falsificable o compartida, así que no identifica a una persona."
+    },
+    {
+      "topic": "Inyección",
+      "statement": "Una aplicación ejecuta comandos del sistema: directorio = LEER_PARAMETRO_URL(\"dir\"); comando_os = \"LISTAR_ARCHIVOS \" + directorio; EJECUTAR_COMANDO_OS(comando_os). ¿Qué vulnerabilidad introduce?",
+      "options": [
+        "Inyección SQL.",
+        "Path Traversal.",
+        "Inyección de comandos (OS Command Injection).",
+        "Cross-Site Scripting (XSS)."
+      ],
+      "correctIndex": 2,
+      "justification": "La entrada del usuario se concatena en un comando que ejecuta el sistema operativo. Con dir = \"/tmp; rm -rf /\" o \"&& cat /etc/passwd\" el atacante encadena sus propios comandos. Aunque el parámetro sea un directorio (lo que recuerda a Path Traversal), el problema principal es la ejecución de comandos. Se mitiga evitando el shell, usando APIs nativas y validando con lista blanca."
+    },
+    {
+      "topic": "Subida de archivos",
+      "statement": "Una aplicación web permite a los usuarios subir imágenes de perfil. ¿Cuál es la mitigación adecuada para evitar vulnerabilidades como la subida de un script malicioso disfrazado de imagen?",
+      "options": [
+        "Cambiar el nombre del archivo y validar el tipo MIME real y el contenido (magic bytes).",
+        "Guardar el archivo en la misma carpeta del código.",
+        "Comprimir el archivo.",
+        "Validar solo la extensión del archivo."
+      ],
+      "correctIndex": 0,
+      "justification": "Riesgos típicos: subir un webshell (shell.php.jpg) que el servidor ejecute, o un archivo con HTML/JS que provoque XSS, además de path traversal con el nombre. La mitigación es validar el contenido real (magic bytes y tipo MIME), renombrar el archivo con un nombre generado y almacenarlo fuera del directorio ejecutable. La extensión se falsifica fácilmente, y guardarlo junto al código facilita su ejecución."
+    },
+    {
+      "topic": "Ataques web",
+      "statement": "¿Qué describe mejor un ataque de \"Clickjacking\"?",
+      "options": [
+        "Engañar a un usuario para que haga clic en algo diferente a lo que percibe visualmente, superponiendo elementos invisibles (ej. iframes) sobre la interfaz legítima, para realizar acciones no deseadas en otro sitio donde el usuario está autenticado.",
+        "Inyectar scripts maliciosos en una página web (XSS).",
+        "Forzar al navegador del usuario a realizar solicitudes no deseadas (CSRF).",
+        "Secuestrar la sesión del usuario robando sus cookies."
+      ],
+      "correctIndex": 0,
+      "justification": "Clickjacking = secuestro de clics: el atacante carga el sitio legítimo en un iframe transparente encima de un botón señuelo; el usuario cree hacer clic en \"Ver video\" pero en realidad pulsa \"Transferir\" o \"Borrar cuenta\". Se previene con X-Frame-Options o CSP frame-ancestors. Las otras opciones describen XSS, CSRF y secuestro de sesión."
+    },
+    {
+      "topic": "Cifrado en tránsito",
+      "statement": "¿Cuál de los siguientes mecanismos protege mejor la integridad de los datos transmitidos entre cliente y servidor?",
+      "options": [
+        "Token JWT sin firma.",
+        "HTTPS/TLS.",
+        "Compresión de datos.",
+        "Hashing MD5."
+      ],
+      "correctIndex": 1,
+      "justification": "TLS protege cada mensaje con códigos de autenticación (MAC/AEAD) y detecta cualquier manipulación en tránsito, además de cifrar y autenticar al servidor. Un JWT sin firma puede modificarse libremente, la compresión no tiene propiedades de seguridad, y un MD5 enviado junto al mensaje puede recalcularlo el atacante (y MD5 está roto)."
+    },
+    {
+      "topic": "OWASP Top 10",
+      "statement": "¿Qué categoría del OWASP Top 10 cubre los riesgos de fallos de integridad en la cadena de suministro de software (ej. falta de verificación de firmas digitales en las dependencias, o la modificación de artefactos en el pipeline de CI/CD sin ser detectada)?",
+      "options": [
+        "A05:2021 - Security Misconfiguration (Configuración incorrecta de seguridad).",
+        "A06:2021 - Vulnerable and Outdated Components (Componentes vulnerables y obsoletos).",
+        "A08:2021 - Software and Data Integrity Failures (Fallos de integridad de software y datos).",
+        "A02:2021 - Cryptographic Failures (Fallos criptográficos)."
+      ],
+      "correctIndex": 2,
+      "justification": "La palabra clave es INTEGRIDAD: A08 trata de confiar en código, actualizaciones o artefactos sin verificar que no fueron alterados (firmas, pipelines CI/CD, deserialización insegura), como en el caso SolarWinds. A06 es usar componentes con vulnerabilidades conocidas, que es distinto a que un artefacto haya sido manipulado. A05 es configuración y A02 criptografía."
+    },
+    {
+      "topic": "Seguridad móvil",
+      "statement": "¿Qué información sensible podría filtrarse si una aplicación móvil no deshabilita correctamente las funciones de depuración (ej. logging verboso, modo debug) en la versión de producción?",
+      "options": [
+        "Información sobre la versión del sistema operativo del dispositivo.",
+        "El identificador único del dispositivo (IMEI/UDID).",
+        "Claves API, tokens, datos internos, endpoints privados y lógica de negocio detallada, que pueden ser útiles para un atacante.",
+        "Únicamente mensajes de error genéricos del sistema operativo."
+      ],
+      "correctIndex": 2,
+      "justification": "Los logs de depuración suelen imprimir peticiones completas con tokens y claves, respuestas del servidor, URLs internas y el flujo de la lógica, y en Android otras herramientas pueden leer esos logs (logcat). Eso le da a un atacante un mapa de la app y credenciales. La versión del SO o el identificador del dispositivo son mucho menos críticos, y los logs no se limitan a mensajes genéricos."
+    },
+    {
+      "topic": "Seguridad en APIs",
+      "statement": "¿Cuál es el riesgo principal de no implementar \"Rate Limiting\" en una API de autenticación o de recuperación de contraseña?",
+      "options": [
+        "Aumenta la latencia promedio de respuesta de la API.",
+        "Requiere almacenar hashes de contraseñas más complejos.",
+        "Facilita ataques de fuerza bruta y Credential Stuffing al permitir un número ilimitado de intentos en poco tiempo.",
+        "Impide que usuarios legítimos con conexiones lentas puedan iniciar sesión."
+      ],
+      "correctIndex": 2,
+      "justification": "Sin límite de solicitudes un atacante puede probar millones de contraseñas o pares de credenciales robadas de forma automatizada. El rate limiting (junto con bloqueos temporales y CAPTCHA) hace esos ataques impracticables y también protege contra el abuso de recursos. No tiene relación con el almacenamiento de hashes, y es su presencia, no su ausencia, la que podría afectar a usuarios legítimos."
+    },
+    {
+      "topic": "Seguridad en APIs",
+      "statement": "¿Qué técnica de seguridad de API implica añadir una firma digital a las solicitudes, usando una clave privada del cliente, que el servidor puede verificar con la clave pública correspondiente?",
+      "options": [
+        "Firma de solicitudes (Request Signing).",
+        "Autenticación básica (Basic Auth) sobre HTTPS.",
+        "Uso de tokens JWT firmados por el servidor.",
+        "Autenticación mediante API Key en cabecera."
+      ],
+      "correctIndex": 0,
+      "justification": "En Request Signing el cliente firma cada solicitud (método, ruta, cuerpo, timestamp) con su clave privada y el servidor la verifica con la pública: garantiza autenticidad, integridad y no repudio por petición, y evita replays si incluye timestamp/nonce. En un JWT quien firma es el servidor, no el cliente; Basic Auth y API Key envían un secreto compartido, no una firma."
+    },
+    {
+      "topic": "Inyección",
+      "statement": "Durante la implementación de una API REST, un desarrollador permite que los parámetros del request se concatenen directamente en una consulta SQL. ¿Cuál es la medida más adecuada para mitigar este riesgo?",
+      "options": [
+        "Implementar autenticación basada en tokens JWT.",
+        "Configurar un firewall de aplicaciones (WAF).",
+        "Usar consultas parametrizadas o un ORM con binding de variables.",
+        "Escapar manualmente los caracteres especiales en la cadena de consulta."
+      ],
+      "correctIndex": 2,
+      "justification": "La causa raíz es mezclar datos con código SQL; la corrección de raíz es separarlos con consultas parametrizadas o un ORM que enlace variables. Un WAF solo filtra patrones conocidos y puede evadirse (es defensa adicional, no la solución), el escape manual es propenso a errores y a casos especiales, y JWT resuelve la autenticación, no la inyección."
+    },
+    {
+      "topic": "Seguridad en IA",
+      "statement": "En seguridad de IA, ¿qué se entiende por \"Privacidad Diferencial\" (Differential Privacy)?",
+      "options": [
+        "Una técnica matemática que permite realizar análisis sobre conjuntos de datos agregados añadiendo \"ruido\" controlado, de manera que se obtienen resultados útiles sin revelar información sobre individuos específicos del dataset.",
+        "El cifrado de los datos antes de enviarlos al modelo de IA.",
+        "Un método para entrenar modelos de IA sin usar ningún dato personal.",
+        "Una política que exige eliminar todos los datos personales después de usarlos."
+      ],
+      "correctIndex": 0,
+      "justification": "La privacidad diferencial agrega ruido estadístico calibrado (parámetro épsilon) a los resultados o al entrenamiento, de modo que la salida sea prácticamente igual esté o no incluido un individuo concreto. Así se aprenden patrones de la población sin poder deducir datos de una persona. No es cifrado, sí usa datos personales, y no es una política de borrado."
+    },
+    {
+      "topic": "Seguridad en IA",
+      "statement": "En el contexto de AI Security, ¿qué describe un \"ataque de evasión\" (evasion attack)?",
+      "options": [
+        "Un atacante roba el modelo de IA completo (extracción de modelo).",
+        "Un atacante inyecta datos maliciosos durante la fase de entrenamiento del modelo.",
+        "Un atacante deduce información sensible sobre los datos de entrenamiento consultando el modelo.",
+        "Un atacante modifica ligeramente la entrada (ej. una imagen) para que el modelo de IA la clasifique incorrectamente durante la inferencia (en producción)."
+      ],
+      "correctIndex": 3,
+      "justification": "En la evasión el modelo ya está entrenado y desplegado; el atacante crea ejemplos adversariales (pequeñas perturbaciones casi imperceptibles) para engañarlo en el momento de la predicción, como indica el temario. Inyectar datos en el entrenamiento es envenenamiento (poisoning), robar el modelo es extracción, y deducir datos de entrenamiento es inferencia de membresía o inversión del modelo."
+    },
+    {
+      "topic": "Control de acceso",
+      "statement": "¿Qué establece el principio de mínimo privilegio en la gestión de accesos?",
+      "options": [
+        "Que todos los usuarios tengan los mismos permisos para simplificar la administración.",
+        "Restringir los permisos de cada usuario o proceso a lo estrictamente necesario para su función, minimizando el riesgo de explotación.",
+        "Que los administradores tengan acceso total permanente a todos los sistemas.",
+        "Otorgar permisos amplios al inicio y retirarlos si hay incidentes."
+      ],
+      "correctIndex": 1,
+      "justification": "Mínimo privilegio significa dar únicamente los permisos imprescindibles y solo durante el tiempo necesario. Si una cuenta o proceso es comprometido, el daño queda limitado a lo poco que podía hacer. Igualar permisos, el acceso total permanente o empezar con permisos amplios aumentan el impacto potencial de cualquier compromiso."
+    },
+    {
+      "topic": "Control de acceso",
+      "statement": "¿Cuál es la diferencia principal entre los modelos de control de acceso RBAC y ABAC?",
+      "options": [
+        "RBAC cifra los datos y ABAC los firma.",
+        "RBAC concede permisos según el rol del usuario; ABAC evalúa atributos (del usuario, del recurso, de la acción y del contexto, como hora o ubicación) para decidir con mayor granularidad.",
+        "RBAC solo se usa en bases de datos y ABAC solo en redes.",
+        "No hay diferencia; son nombres distintos del mismo modelo."
+      ],
+      "correctIndex": 1,
+      "justification": "RBAC (Role-Based) asigna permisos a roles como \"administrador\" o \"auditor\", y el usuario los hereda por su rol: es simple de administrar. ABAC (Attribute-Based) decide con políticas sobre atributos, por ejemplo \"un médico puede ver historias de su departamento solo en horario laboral\", lo que permite políticas más granulares. Ninguno cifra datos ni está limitado a bases de datos o redes."
+    },
+    {
+      "topic": "Criptografía",
+      "statement": "¿Por qué se agrega una \"sal\" (salt) aleatoria y múltiples iteraciones al hashear contraseñas?",
+      "options": [
+        "Para poder descifrar la contraseña original cuando el usuario la olvida.",
+        "Para que el hash ocupe menos espacio en la base de datos.",
+        "Para que contraseñas iguales produzcan hashes distintos, inutilizar las rainbow tables y hacer cada intento de fuerza bruta mucho más costoso.",
+        "Para acelerar la verificación de la contraseña en el login."
+      ],
+      "correctIndex": 2,
+      "justification": "La sal única por usuario hace que dos personas con la misma contraseña tengan hashes distintos, invalidando las tablas precalculadas (rainbow tables). Las iteraciones (o algoritmos como bcrypt/Argon2) hacen deliberadamente lento cada cálculo, encareciendo la fuerza bruta. Un hash no se puede \"descifrar\", y la sal no ahorra espacio ni acelera nada: lo que busca es volver lento el ataque."
+    },
+    {
+      "topic": "Gestión de secretos",
+      "statement": "¿Dónde deben almacenarse las claves criptográficas y secretos de una aplicación según las buenas prácticas de manejo seguro de claves?",
+      "options": [
+        "En el código fuente, dentro de una constante bien documentada.",
+        "En un archivo de texto en el servidor, junto a la aplicación.",
+        "En ambientes seguros como módulos de seguridad hardware (HSM) o bóvedas de secretos (ej. Azure Key Vault, HashiCorp Vault).",
+        "En el repositorio Git, en una rama privada."
+      ],
+      "correctIndex": 2,
+      "justification": "Como indica el temario, las claves deben guardarse en HSM o bóvedas de secretos: ofrecen control de acceso, auditoría, rotación y, en el caso del HSM, la clave nunca sale del hardware. El código, los archivos de texto y los repositorios (aunque la rama sea privada) quedan expuestos a cualquiera con acceso, se copian y quedan en el historial."
+    },
+    {
+      "topic": "Seguridad en IA",
+      "statement": "¿Qué técnica de defensa fortalece la resistencia de un modelo de IA frente a ataques adversariales?",
+      "options": [
+        "Aumentar el tamaño del modelo sin cambiar los datos.",
+        "Entrenamiento adversarial (incluir ejemplos manipulados durante el entrenamiento) y evaluaciones continuas de robustez.",
+        "Publicar los pesos del modelo para que cualquiera los revise.",
+        "Reducir la cantidad de datos de entrenamiento."
+      ],
+      "correctIndex": 1,
+      "justification": "El entrenamiento adversarial expone al modelo a ejemplos manipulados con su etiqueta correcta, para que aprenda a no dejarse engañar; las evaluaciones continuas detectan nuevas debilidades. Es la defensa que el temario asocia con la robustez. Hacer el modelo más grande o usar menos datos no aporta resistencia, y publicar los pesos facilita a los atacantes crear ejemplos adversariales."
+    },
+    {
+      "topic": "Ingeniería social",
+      "statement": "¿Qué medidas recomienda el temario para que una empresa se proteja eficazmente de los ataques de Whaling?",
+      "options": [
+        "Desactivar el correo electrónico de los ejecutivos.",
+        "Capacitación, autenticación multifactor y verificación estricta (por ejemplo, confirmar por otro canal las solicitudes de transferencias), apoyadas en soluciones que detecten patrones anómalos.",
+        "Confiar en el filtro antispam del proveedor de correo.",
+        "Usar contraseñas más largas únicamente."
+      ],
+      "correctIndex": 1,
+      "justification": "Como el Whaling explota la confianza y la autoridad, la defensa combina personas, procesos y tecnología: capacitar a ejecutivos y a quienes trabajan con ellos, MFA para que una credencial robada no baste, verificación fuera de banda de pagos o cambios urgentes, y detección de suplantación. Un filtro antispam o una contraseña larga por sí solos no detienen un correo dirigido y bien elaborado."
+    }
+  ]
+}
